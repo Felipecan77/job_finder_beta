@@ -107,7 +107,9 @@ A feature should pass all five questions:
 4. Does it work within the job site's rules?
 5. Is the extra data it needs worth the risk of holding it?
 
-## Scope of the first version (Proposed)
+## Scope of the product's first version (Proposed)
+
+The first build **(Decided, 2026-12-29)** is smaller: a private app on one person's Mac that takes a job from link or pasted text to an approved application. The user copies the answers and submits. Form filling, outreach drafts, accounts and hosting come later.
 
 | Included | Later | Left out on purpose |
 |---|---|---|
@@ -147,3 +149,4 @@ First test **(Guess on size)**: run the service by hand for 15 to 20 technical p
 | 2026-12-28 | Quebec stays out of the first test, and is a key market after it |
 | 2026-12-28 | Every product repository carries its version history on GitHub |
 | 2026-12-28 | Every product repository carries PRODUCT.md, DESIGN.md and SECURITY.md |
+| 2026-12-29 | The first build runs on one Mac for one person, without form filling; TypeScript, Next.js, SQLite and the Claude API |
