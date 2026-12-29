@@ -15,3 +15,17 @@
 # System files
 .DS_Store
 *.icloud
+
+# App data (the app keeps it outside the repository; this is a safety net)
+*.db
+*.db-*
+*.sqlite*
+/data/
+
+# Build output
+/node_modules/
+/.next/
+/test-results/
+/playwright-report/
+next-env.d.ts
+*.tsbuildinfo

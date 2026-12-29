@@ -1,8 +1,8 @@
 # Security principles and threat model
 
-Status: first draft, 2026-12-28. Owner: Felipe. Review it before the first test, before the first code that fills in an application form, and before each new country.
+Status: first draft, 2026-12-28; updated 2026-12-29 for the first version of the app. Owner: Felipe. Review it before the first test, before the first code that fills in an application form, and before each new country.
 
-**Nothing described here is built yet.** Controls are requirements, not a description of a working system. The legal notes are research, not legal advice; a privacy lawyer should review them before launch.
+Controls are requirements. [What the first version does](#what-the-first-version-does) says which ones exist today. The legal notes are research, not legal advice; a privacy lawyer should review them before launch.
 
 Related files: [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md).
 
@@ -48,6 +48,31 @@ flowchart LR
 ```
 
 Trust changes hands at each of these points: user to app, web to reader, app to AI provider, and approval to employer.
+
+## What the first version does
+
+The first version runs on one person's Mac, for that person only. It does not fill in forms, has no accounts, and nothing is hosted.
+
+| Control | State | How |
+|---|---|---|
+| A1, A2 | Built | Ordinary code gives one approval for one application, tied to a fingerprint of the resume, letter, answers, contact details, job and address. Any change cancels it. Files exist only for a live approval. The app has no way to submit |
+| A3 | Built | Sentences need confirmed facts. Code flags new numbers, new acronyms and work shown under the wrong job; a second AI pass checks the wording. Anything flagged blocks approval until the user confirms or changes it. Code cannot catch every inflated phrase, so the user's own reading still matters |
+| A4 | Built | Work authorization, pay and legal questions are left for the user. Identity, health and background questions are listed, but the app never asks for or stores the answers. Questions are sorted by their wording, so an unusual one could be missed |
+| A5, A6 | Built | The address is shown and compared with the employer's name; a repeat application needs an extra tick |
+| P1, P2, P4, P5 | Built | The step that reads a listing gets no user data and no tools. Later steps get short, cleaned fields and never the raw listing. Listings are shown as plain text, and the page blocks outside images and connections |
+| P3 | Partly | Evidence checks and a source for each sentence are built. A list of changes against the user's own resume is not |
+| D2 | Partly | Data is in `~/Library/Application Support/JobFinderBeta`, outside the repository and iCloud Drive, readable only by the Mac user. Encryption at rest depends on FileVault being on |
+| D3 | Partly | Only confirmed facts and job fields are sent, without contact details. The exception is importing a resume, which sends the whole file. The provider's terms still need review before other people's data is used |
+| D4 | Built | Errors carry a code and no content. Tests use an invented person |
+| D6 | Partly | Export and full deletion are in Settings. There is no automatic deletion after a period |
+| C1 | Built | The app never asks for a job site login |
+| C4 | Partly | The API key is a file readable only by the Mac user, not yet the macOS Keychain. Continuous checks scan the repository for secrets |
+| C5 | Built | Exact versions, a lock file, weekly update alerts and an audit on every change |
+| F1 | Partly | Signs of fraud found in a listing are shown |
+
+**Other websites are the main outside threat to a local app.** It listens only on this computer, refuses unknown host names, and refuses requests started by another site. Other programs running as the same Mac user can still reach it.
+
+**AI provider (2026-12-29):** the Claude API, chosen for this version. If the main model declines a request, Anthropic may answer with another of its own models. The processing country is still an open question.
 
 ## Who might cause harm
 
@@ -202,7 +227,7 @@ The product needs a single switch that turns off form filling for everyone. Buil
 
 ## Open questions
 
-1. Which AI provider will process resumes, and in which country?
+1. In which country will the AI provider process resumes?
 2. Who will do the legal review before launch?
 
 ## Checklist for changes
